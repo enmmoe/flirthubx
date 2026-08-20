@@ -1,0 +1,6 @@
+{
+  "name": "FlirtHubX",
+  "description": "An 18+ social dating and game experience inside Telegram Mini App with rooms, gifts, bottle spin game, private messaging, Subway Surfers arcade style Story visual novels, and Telegram Stars integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

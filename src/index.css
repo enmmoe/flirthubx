@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+html, body, #root {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================================
+   ANIMATED AVATAR FRAME FX KEYFRAMES & UTILITIES
+   ========================================================================= */
+
+@keyframes frame-fx-neon-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(6, 182, 212, 0.8)) drop-shadow(0 0 12px rgba(16, 185, 129, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(6, 182, 212, 1)) drop-shadow(0 0 22px rgba(16, 185, 129, 0.8));
+  }
+}
+
+@keyframes frame-fx-fire-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.8)) drop-shadow(0 0 12px rgba(249, 115, 22, 0.6));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(244, 63, 94, 1)) drop-shadow(0 0 24px rgba(234, 88, 12, 0.9));
+    transform: scale(1.02);
+  }
+}
+
+@keyframes frame-fx-lightning-flash {
+  0%, 100% {
+    opacity: 0.95;
+    filter: drop-shadow(0 0 6px #38bdf8) drop-shadow(0 0 10px #60a5fa);
+  }
+  20% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px #93c5fd) drop-shadow(0 0 28px #3b82f6);
+  }
+  40% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 8px #38bdf8);
+  }
+  60% {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px #bfdbfe) drop-shadow(0 0 30px #2563eb);
+  }
+  80% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 10px #60a5fa);
+  }
+}
+
+@keyframes frame-fx-rainbow-cycle {
+  0% {
+    filter: hue-rotate(0deg) drop-shadow(0 0 10px rgba(168, 85, 247, 0.8));
+  }
+  50% {
+    filter: hue-rotate(180deg) drop-shadow(0 0 14px rgba(236, 72, 153, 0.9));
+  }
+  100% {
+    filter: hue-rotate(360deg) drop-shadow(0 0 10px rgba(168, 85, 247, 0.8));
+  }
+}
+
+@keyframes frame-fx-heartbeat-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 6px #ec4899);
+  }
+  15% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 16px #f43f5e) drop-shadow(0 0 22px #fb7185);
+  }
+  30% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px #ec4899);
+  }
+  45% {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 16px #f43f5e) drop-shadow(0 0 22px #fb7185);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes frame-fx-spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes frame-fx-shimmer-gold {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.7)) drop-shadow(0 0 14px rgba(251, 191, 36, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(245, 158, 11, 1)) drop-shadow(0 0 26px rgba(252, 211, 77, 0.8));
+  }
+}
+
+@keyframes frame-fx-glitch-jitter {
+  0%, 100% {
+    transform: translate(0, 0);
+    filter: drop-shadow(0 0 8px #06b6d4) drop-shadow(0 0 12px #a855f7);
+  }
+  20% {
+    transform: translate(-1px, 1px);
+    filter: drop-shadow(0 0 14px #22c55e) drop-shadow(0 0 18px #06b6d4);
+  }
+  40% {
+    transform: translate(1px, -1px);
+    filter: drop-shadow(0 0 10px #ec4899);
+  }
+  60% {
+    transform: translate(-1px, 0);
+    filter: drop-shadow(0 0 16px #3b82f6) drop-shadow(0 0 20px #a855f7);
+  }
+  80% {
+    transform: translate(1px, 1px);
+    filter: drop-shadow(0 0 12px #06b6d4);
+  }
+}
+
+@keyframes frame-fx-frost-sparkle {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(186, 230, 253, 0.7)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(224, 242, 254, 1)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.9));
+  }
+}
+
+/* Helper utility classes */
+.frame-anim-neon {
+  animation: frame-fx-neon-pulse 2.2s infinite ease-in-out;
+}
+.frame-anim-fire {
+  animation: frame-fx-fire-pulse 1.8s infinite ease-in-out;
+}
+.frame-anim-lightning {
+  animation: frame-fx-lightning-flash 1.4s infinite ease-in-out;
+}
+.frame-anim-rainbow {
+  animation: frame-fx-rainbow-cycle 4s infinite linear;
+}
+.frame-anim-heartbeat {
+  animation: frame-fx-heartbeat-pulse 1.6s infinite ease-in-out;
+}
+.frame-anim-spin {
+  animation: frame-fx-spin-slow 6s infinite linear;
+}
+.frame-anim-gold {
+  animation: frame-fx-shimmer-gold 2.5s infinite ease-in-out;
+}
+.frame-anim-glitch {
+  animation: frame-fx-glitch-jitter 1.2s infinite ease-in-out;
+}
+.frame-anim-frost {
+  animation: frame-fx-frost-sparkle 2.4s infinite ease-in-out;
+}
+
